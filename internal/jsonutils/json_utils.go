@@ -22,8 +22,13 @@ func EncodeJson[T any](w http.ResponseWriter, r *http.Request, statusCode int, d
 func DecodeValidJson[T validator.Validator](r *http.Request) (T, map[string]string, error) {
 	var data T
 
-	if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
-		return data, nil, fmt.Errorf("failed to decode json %w", err)
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
+
+	if err := dec.Decode(&data); err != nil {
+		// expose the decode error (e.g. unknown field, wrong type) so the client
+		// gets a useful message instead of a null body
+		return data, map[string]string{"error": err.Error()}, fmt.Errorf("failed to decode json %w", err)
 	}
 
 	if problems := data.Valid(r.Context()); len(problems) > 0 {
@@ -36,7 +41,10 @@ func DecodeValidJson[T validator.Validator](r *http.Request) (T, map[string]stri
 func DecodeJson[T any](r *http.Request) (T, error) {
 	var data T
 
-	if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
+	dec := json.NewDecoder(r.Body)
+	dec.DisallowUnknownFields()
+
+	if err := dec.Decode(&data); err != nil {
 		return data, fmt.Errorf("failed to decode json %w", err)
 	}
 

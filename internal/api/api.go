@@ -7,7 +7,8 @@ import (
 )
 
 type Api struct {
-	Router      *chi.Mux
-	UserService service.UserService
-	Sessions    *scs.SessionManager
+	Router         *chi.Mux
+	UserService    service.UserService
+	ProductService service.ProductService
+	Sessions       *scs.SessionManager
 }

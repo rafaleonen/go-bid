@@ -27,13 +27,18 @@ func (api *Api) handleSignupUser(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		if errors.Is(err, service.ErrDuplicatedEmailOrUsername) {
 			_ = jsonutils.EncodeJson(w, r, http.StatusUnprocessableEntity, map[string]any{
-				"error": "invalid email or password",
+				"error": "username or email already exists.",
 			})
 			return
 		}
+
+		_ = jsonutils.EncodeJson(w, r, http.StatusInternalServerError, map[string]any{
+			"error": "unexpected internal server error.",
+		})
+		return
 	}
 
-	_ = jsonutils.EncodeJson(w, r, http.StatusUnprocessableEntity, map[string]any{
+	_ = jsonutils.EncodeJson(w, r, http.StatusCreated, map[string]any{
 		"user_id": id,
 	})
 }
