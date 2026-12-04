@@ -8,8 +8,8 @@ import (
 const useBuffer = false
 
 // Channels are a way to connect go routines. It works like a pipe
-// Buffered Channels -> It works like a way of sync. That's store only one number and becomes full. The next number I'll be available when the store number is read.
-// Unbuffered Channels ->  It works like a queue. That's store a defined number and shows FIFO (First In, First Out)
+// Unbuffered Channels -> It works like a way of sync. It has no storage: a send blocks until another goroutine reads the value.
+// Buffered Channels -> It works like a queue. It stores up to a defined number of values in FIFO order (First In, First Out); a send only blocks when the buffer is full.
 
 func runner(ch chan<- int, id int) {
 	fmt.Printf("I'm a goroutine with id: %d e I have just initialized\n", id)
@@ -23,10 +23,10 @@ func runner(ch chan<- int, id int) {
 }
 
 func main() {
-	ch := make(chan int) // Create Buffered Channel
+	ch := make(chan int) // Create Unbuffered Channel
 
-	if !useBuffer {
-		ch = make(chan int, 10) // Create Unbuffered Channel
+	if useBuffer {
+		ch = make(chan int, 10) // Create Buffered Channel
 	}
 
 	// Goroutines run:

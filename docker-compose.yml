@@ -9,7 +9,8 @@ services:
       POSTGRES_PASSWORD: ${GOBID_POSTGRES_PASSWORD}
       POSTGRES_DB: ${GOBID_POSTGRES_DB}
     volumes:
-      - db:/var/lib/pg/data
+      # Postgres 18+ stores data under /var/lib/postgresql/<major>/docker
+      - db:/var/lib/postgresql
 
 volumes:
   db:
