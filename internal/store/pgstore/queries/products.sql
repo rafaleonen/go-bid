@@ -24,3 +24,8 @@ LIMIT sqlc.arg(page_size) OFFSET sqlc.arg(page_offset);
 
 -- name: CountProducts :one
 SELECT count(*) FROM products;
+
+-- name: GetProductById :one
+SELECT * FROM products
+WHERE id = $1
+LIMIT 1;
