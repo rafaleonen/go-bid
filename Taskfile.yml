@@ -1,0 +1,14 @@
+version: "3"
+dotenv: [".env"]
+
+tasks:
+  dev:
+    cmd: air
+  db:new:
+    cmd: tern new -m internal/store/pgstore/migrations {{.CLI_ARGS}}
+  db:migrate:
+    cmd: tern migrate -m internal/store/pgstore/migrations -c ./internal/store/pgstore/migrations/tern.conf
+  db:rollback:
+    cmd: tern migrate -m internal/store/pgstore/migrations ./internal/store/pgstore/migrations/tern.conf -d -1
+  db:codegen:
+    cmd: sqlc generate -f ./internal/store/pgstore/sqlc.yml

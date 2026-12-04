@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    ports:
+      - ${GOBID_POSTGRES_PORT:-5432}:5432
+    environment:
+      POSTGRES_USER: ${GOBID_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${GOBID_POSTGRES_PASSWORD}
+      POSTGRES_DB: ${GOBID_POSTGRES_DB}
+    volumes:
+      - db:/var/lib/pg/data
+
+volumes:
+  db:
+    driver: local
