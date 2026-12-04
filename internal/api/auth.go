@@ -1,6 +1,7 @@
 package api
 
 import (
+	"log/slog"
 	"net/http"
 
 	"github.com/gorilla/csrf"
@@ -16,6 +17,8 @@ func (api *Api) HandleGetCSRFtoken(w http.ResponseWriter, r *http.Request) {
 
 func (api *Api) AuthMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		slog.Info("auth check", "path", r.URL.Path, "cookie", r.Header.Get("Cookie"))
+
 		if !api.Sessions.Exists(r.Context(), "AuthenticatedUserId") {
 			jsonutils.EncodeJson(w, r, http.StatusUnauthorized, map[string]any{
 				"error": "must be logged in",

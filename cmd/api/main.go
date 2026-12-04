@@ -12,6 +12,7 @@ import (
 	"github.com/alexedwards/scs/v2"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
+	"github.com/gorilla/websocket"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 	"github.com/rafaleonen/go-bid/internal/api"
@@ -58,6 +59,13 @@ func main() {
 		UserService:    service.NewUserService(pool),
 		ProductService: service.NewProductService(pool),
 		Sessions:       s,
+		WsUpgrader: websocket.Upgrader{
+			CheckOrigin: func(r *http.Request) bool { return true },
+		},
+		AuctionLobby: service.AuctionLobby{
+			Rooms: make(map[uuid.UUID]*service.AuctionRoom),
+		},
+		BidsService: service.NewBidsService(pool),
 	}
 
 	api.BindRoutes()
